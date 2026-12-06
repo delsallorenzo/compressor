@@ -95,6 +95,11 @@ To remove the warning, get a free Apple ID, enroll in the (paid) Developer Progr
 
 ## Licenses
 
+Compressor is licensed under **GPL-3.0** — see [LICENSE](LICENSE).
+
+Bundled tools are separate programs run as subprocesses, each under its own license. Their source code is available from the links below.
+
+
 - Bundled `ffmpeg` / `ffprobe` — static GPL builds by [Martin Riedl](https://ffmpeg.martin-riedl.de) (libx264/libx265). App therefore distributed as **GPL**.
 - Bundled `gifski` — AGPL-3.0, from [ImageOptim/gifski](https://github.com/ImageOptim/gifski).
 - Not bundled, used if installed: `pngquant` (GPL-3.0), `mozjpeg` (BSD-like), `ghostscript` (AGPL-3.0).
