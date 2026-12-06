@@ -2,21 +2,36 @@
 
 Native macOS app — compress video, audio, images, PDFs, and produce optimized GIFs. SwiftUI + AppKit. No Electron. Free, no App Store, GPL-friendly stack.
 
+<p align="center">
+  <img src="docs/screenshot-video.png" width="49%" alt="Compressing a video">
+  <img src="docs/screenshot-pdf.png" width="49%" alt="Compressing a PDF">
+</p>
+
+## Install
+
+1. Download `Compressor-x.y.z.dmg` from [Releases](https://github.com/delsallorenzo/compressor/releases/latest) (Apple Silicon).
+2. Open it and drag **Compressor** to **Applications**.
+3. First launch: the app is not notarized, so macOS blocks it. Right-click → **Open**, or go to **System Settings → Privacy & Security → Open Anyway**.
+
+ffmpeg, ffprobe and gifski are bundled. Optional, picked up automatically if installed: `brew install pngquant mozjpeg ghostscript` (better PNG/JPEG, PDF "Compress" mode).
+
 ## Features
 
 - **Video** — H.264 / H.265 via ffmpeg, CRF tuned by quality slider, optional resize, web-friendly `+faststart`.
 - **GIF** — top-quality output via [gifski](https://gif.ski/) (decode frames with ffmpeg → encode with gifski). Falls back to ffmpeg `palettegen`+`paletteuse` if gifski missing.
 - **Images** — JPEG/PNG/HEIC/WebP/TIFF via ImageIO. PNG routed through `pngquant`, JPEG through `mozjpeg cjpeg` when available.
-- **PDF** — pure native via Quartz/CoreGraphics. Re-renders pages, downsamples, embeds JPEG. Zero external deps.
+- **PDF** — Lossless / Rasterize modes native via Quartz (no deps). Compress mode uses Ghostscript (`gs`) if installed: downsamples images, keeps vectors and text.
 - **Audio** — AAC / MP3 / Vorbis / Opus via ffmpeg.
-- Drag-drop, batch queue, presets (Web / Email / Archive / Custom), strip metadata, Quick Look thumbnails.
+- **Presets** — Light / Balanced / Strong, adapted to each file type. Save your own per file type ("My presets").
+- **Output** — next to the original by default, or any folder you pick. Source moved to Trash after success (toggle), original kept if compression makes it bigger.
+- Drag-drop, "Open With", drop on Dock icon, batch queue, size estimate, Quick Look thumbnails.
 
 ## Build
 
-Requires: Xcode 15+ command line tools, Swift 5.9+. Optional: Homebrew (for `pngquant`, `mozjpeg`).
+Requires: Xcode command line tools (Xcode 26+ for `actool` to compile the `.icon`), Swift 5.9+.
 
 ```bash
-# 1. Fetch ffmpeg/gifski/pngquant/mozjpeg binaries into Compressor/Resources/bin/
+# 1. Fetch static ffmpeg/ffprobe/gifski into Compressor/Resources/bin/
 ./scripts/fetch-binaries.sh
 
 # 2. Build the .app
@@ -24,6 +39,9 @@ Requires: Xcode 15+ command line tools, Swift 5.9+. Optional: Homebrew (for `png
 
 # 3. Run
 open build/Compressor.app
+
+# Release DMG -> build/Compressor-<version>.dmg
+./scripts/make-dmg.sh
 ```
 
 First launch: macOS Gatekeeper will refuse the ad-hoc-signed app. **Right-click → Open** the first time, then it remembers.
@@ -77,9 +95,8 @@ To remove the warning, get a free Apple ID, enroll in the (paid) Developer Progr
 
 ## Licenses
 
-- Bundled `ffmpeg` is GPL build (libx264/libx265). App therefore distributed as **GPL**.
-- `gifski` — GPL-3.0. Compatible.
-- `pngquant` — GPL-3.0. Compatible.
-- `mozjpeg` — BSD-like (IJG). Compatible.
+- Bundled `ffmpeg` / `ffprobe` — static GPL builds by [Martin Riedl](https://ffmpeg.martin-riedl.de) (libx264/libx265). App therefore distributed as **GPL**.
+- Bundled `gifski` — AGPL-3.0, from [ImageOptim/gifski](https://github.com/ImageOptim/gifski).
+- Not bundled, used if installed: `pngquant` (GPL-3.0), `mozjpeg` (BSD-like), `ghostscript` (AGPL-3.0).
 
 If you want a permissive-license app: rebuild ffmpeg LGPL (drop libx264/libx265 → use videotoolbox HEVC), drop gifski/pngquant.

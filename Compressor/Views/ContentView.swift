@@ -2,7 +2,7 @@ import SwiftUI
 import UniformTypeIdentifiers
 
 struct ContentView: View {
-    @StateObject private var queue = JobQueue()
+    @ObservedObject var queue: JobQueue
     @State private var selection: Job.ID?
     @State private var isTargeted = false
 
@@ -13,6 +13,11 @@ struct ContentView: View {
             detail
         }
         .navigationTitle("Compressor")
+        .onChange(of: queue.jobs.count) { _, _ in
+            if selection == nil || !queue.jobs.contains(where: { $0.id == selection }) {
+                selection = queue.jobs.first?.id
+            }
+        }
         .toolbar {
             ToolbarItemGroup(placement: .primaryAction) {
                 Button {
