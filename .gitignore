@@ -1,0 +1,6 @@
+.build/
+build/
+.DS_Store
+.claude/settings.local.json
+Compressor/Resources/bin/*
+!Compressor/Resources/bin/.gitkeep
